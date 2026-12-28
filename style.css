@@ -193,8 +193,12 @@ footer { background: #FFFFFF; padding-bottom: 40px; }
    写真と色面は斜めに切り出し、ロゴは一片ずつ貼る
    すべて消すには、この下をまるごと削除
    ========================================================== */
-.hero { position: relative; overflow: hidden; }
-.hero > * + * { display: none; position: absolute; inset: 0; height: 100%; }
+.hero { position: relative; overflow: hidden; height: min(100vh, 71.111vw); height: min(100svh, 71.111vw); }   /* 1440 × 1024。画面が低いときは画面の高さに合わせる */
+.hero > img:first-child { width: 100%; height: 100%; object-fit: cover; object-position: 52% 0; }
+.hero .cut { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; fill: var(--green); }
+.hero-lumine { position: absolute; left: 2.875%; top: 2.63vw; width: 8.32%; height: auto; }   /* 位置と大きさはキービジュアルと同じ */
+.hero-copy { position: absolute; right: 4.3%; top: 4.58vw; width: 16.15%; fill: var(--ink); }
+.hero-copy .tag { fill: var(--green); }
 
 
 /* 04 → 05：黄色の画面を留めたまま、同じ位置に「ごきげんよう。」が重なる */
@@ -225,12 +229,10 @@ footer { background: #FFFFFF; padding-bottom: 40px; }
   }
 
   /* 最初の画面 */
-  .js .hero > * + * { display: block; }
-  .js .hero svg { fill: var(--green); overflow: visible; }
-  .js .hero:not(.in) :is(svg, img:last-child) { visibility: hidden; }   /* 写真の読み込みを待つ */
-  .js .hero img:last-child { clip-path: polygon(79.5% 9.1%, 86% 9.1%, 86% 13.7%, 95.7% 13.7%, 95.7% 18.3%, 79.5% 18.3%); }
-  .js .hero.in img:last-child { animation: label .55s 2.4s var(--cut) backwards; }
-  @keyframes label { from { clip-path: polygon(79.5% 9.1%, 79.5% 9.1%, 79.5% 13.7%, 79.5% 13.7%, 79.5% 18.3%, 79.5% 18.3%); } }
+  .js .hero .cut { overflow: visible; }
+  .js .hero:not(.in) svg { visibility: hidden; }   /* 写真の読み込みを待つ */
+  .js .hero.in .hero-copy { animation: label .55s 2.4s var(--cut) backwards; }
+  @keyframes label { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
   /* ロゴ：一片ずつ貼る */
   .js .cut .piece { transform-box: fill-box; transform-origin: center; }
